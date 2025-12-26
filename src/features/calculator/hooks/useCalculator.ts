@@ -1,9 +1,10 @@
 import { useReducer, useCallback } from 'react';
-import type { Digit, Operator, HistoryItem, CalcState, UnaryOperator } from '../types';
+import type { Digit, Operator, HistoryItem, UnaryOperator } from '../types';
 import { createInitialState } from '../types';
-import { reducer } from '../engine/reducer';
 import { actions } from '../engine/actions';
 import { loadHistory, useHistoryPersistence } from './useHistoryPersistence';
+import { undoableReducer, createUndoableState, canUndo, canRedo } from '../engine/undoable';
+import type { UndoableState } from '../engine/undoable';
 
 const DIGIT_SET = new Set(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
 const OPERATOR_SET = new Set(['+', '-', '×', '÷', '^']);
@@ -16,18 +17,20 @@ function isOperator(value: string): value is Operator {
   return OPERATOR_SET.has(value);
 }
 
-function createInitialStateWithHistory(): CalcState {
+function createInitialUndoableState(): UndoableState {
   const baseState = createInitialState();
-  return {
+  const stateWithHistory = {
     ...baseState,
     history: loadHistory(),
   };
+  return createUndoableState(stateWithHistory);
 }
 
 export function useCalculator() {
-  const [state, dispatch] = useReducer(reducer, undefined, createInitialStateWithHistory);
+  const [state, dispatch] = useReducer(undoableReducer, undefined, createInitialUndoableState);
+  const calcState = state.present;
 
-  useHistoryPersistence(state.history);
+  useHistoryPersistence(calcState.history);
 
   const handleButtonClick = useCallback((value: string) => {
     if (isDigit(value)) {
@@ -40,7 +43,6 @@ export function useCalculator() {
       return;
     }
     
-    // Check for special mappings first
     switch (value) {
       case '=':
         dispatch(actions.equals());
@@ -97,14 +99,26 @@ export function useCalculator() {
     dispatch(actions.clearHistory());
   }, []);
 
+  const undo = useCallback(() => {
+    dispatch(actions.undo());
+  }, []);
+
+  const redo = useCallback(() => {
+    dispatch(actions.redo());
+  }, []);
+
   return {
-    display: state.display,
-    expression: state.expression,
-    history: state.history,
-    mode: state.mode,
+    display: calcState.display,
+    expression: calcState.expression,
+    history: calcState.history,
+    mode: calcState.mode,
+    canUndo: canUndo(state),
+    canRedo: canRedo(state),
     handleButtonClick,
     restoreFromHistory,
     clearHistory,
+    undo,
+    redo,
     dispatch,
   };
 }

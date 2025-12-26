@@ -263,6 +263,7 @@ function handleEquals(state: CalcState): CalcState {
         result: resultDisplay,
         tokens: tokens,
         timestamp: Date.now(),
+        past: [],
     };
 
     return {

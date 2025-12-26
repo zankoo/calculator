@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from 'react';
-import { Trash2, History, RotateCcw } from 'lucide-react';
+import React, { useEffect, useRef, useCallback } from 'react';
+import { Trash2, History, RotateCcw, Download } from 'lucide-react';
 import type { HistoryItem } from '../types';
+import { downloadHistoryAsCSV, downloadHistoryAsJSON } from '../engine/export';
 
 interface HistoryPanelProps {
   history: HistoryItem[];
@@ -21,6 +22,14 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
     }
   }, [history]);
 
+  const handleExportCSV = useCallback(() => {
+    downloadHistoryAsCSV(history);
+  }, [history]);
+
+  const handleExportJSON = useCallback(() => {
+    downloadHistoryAsJSON(history);
+  }, [history]);
+
   return (
     <div className="diagram-canvas w-full lg:w-80 h-[300px] lg:h-[600px] flex flex-col transition-all duration-300">
       <div className="flex items-center justify-between border-b border-border pb-4 mb-4">
@@ -29,13 +38,29 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
           <span className="font-bold text-sm tracking-wide uppercase">History Log</span>
         </div>
         {history.length > 0 && (
-          <button
-            onClick={onClearHistory}
-            className="p-2 border border-border hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors"
-            title="Clear History"
-          >
-            <Trash2 className="w-4 h-4" />
-          </button>
+          <div className="flex gap-1">
+            <button
+              onClick={handleExportCSV}
+              className="p-2 border border-border hover:bg-foreground hover:text-background transition-colors"
+              title="Export CSV"
+            >
+              <Download className="w-4 h-4" />
+            </button>
+            <button
+              onClick={handleExportJSON}
+              className="p-2 border border-border hover:bg-foreground hover:text-background transition-colors text-[10px] font-mono"
+              title="Export JSON"
+            >
+              JSON
+            </button>
+            <button
+              onClick={onClearHistory}
+              className="p-2 border border-border hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors"
+              title="Clear History"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          </div>
         )}
       </div>
 

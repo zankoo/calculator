@@ -53,6 +53,14 @@ export interface ClearHistoryAction {
   type: 'clearHistory';
 }
 
+export interface UndoAction {
+  type: 'undo';
+}
+
+export interface RedoAction {
+  type: 'redo';
+}
+
 export type Action =
   | DigitAction
   | OperatorAction
@@ -67,6 +75,8 @@ export type Action =
   | RestoreHistoryAction
   | ClearHistoryAction;
 
+export type UndoableAction = Action | UndoAction | RedoAction;
+
 export const actions = {
   digit: (digit: Digit): DigitAction => ({ type: 'digit', digit }),
   operator: (op: Operator): OperatorAction => ({ type: 'operator', op }),
@@ -80,4 +90,6 @@ export const actions = {
   toggleMode: (): ToggleModeAction => ({ type: 'toggleMode' }),
   restoreHistory: (item: HistoryItem): RestoreHistoryAction => ({ type: 'restoreHistory', item }),
   clearHistory: (): ClearHistoryAction => ({ type: 'clearHistory' }),
+  undo: (): UndoAction => ({ type: 'undo' }),
+  redo: (): RedoAction => ({ type: 'redo' }),
 } as const;

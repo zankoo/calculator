@@ -1,9 +1,9 @@
 import { useEffect, useCallback } from 'react';
-import type { Action } from '../engine/actions';
+import type { UndoableAction } from '../engine/actions';
 import { actions } from '../engine/actions';
 
 type KeyMapping = {
-  [key: string]: Action | undefined;
+  [key: string]: UndoableAction | undefined;
 };
 
 const DIGIT_KEYS: KeyMapping = {
@@ -40,8 +40,16 @@ const SPECIAL_KEYS: KeyMapping = {
   '%': actions.percent(),
 };
 
-function keyToAction(event: KeyboardEvent): Action | null {
-  const { key, shiftKey } = event;
+function keyToAction(event: KeyboardEvent): UndoableAction | null {
+  const { key, shiftKey, ctrlKey, metaKey } = event;
+
+  if ((ctrlKey || metaKey) && key === 'z') {
+    return shiftKey ? actions.redo() : actions.undo();
+  }
+
+  if ((ctrlKey || metaKey) && key === 'y') {
+    return actions.redo();
+  }
 
   if (DIGIT_KEYS[key]) {
     return DIGIT_KEYS[key]!;
@@ -70,7 +78,7 @@ function keyToAction(event: KeyboardEvent): Action | null {
   return null;
 }
 
-export function useCalculatorKeyboard(dispatch: React.Dispatch<Action>) {
+export function useCalculatorKeyboard(dispatch: React.Dispatch<UndoableAction>) {
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       if (

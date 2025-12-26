@@ -52,6 +52,19 @@ pnpm test --ui        # 带 UI 界面运行测试
 
 ## 代码规范
 
+### 前端页面修改规则
+
+**任何更改页面元素的操作都必须交给 `frontend-ui-ux-engineer` 处理。**
+
+包括但不限于：
+- 组件布局调整
+- 样式修改（颜色、间距、字体等）
+- 新增/删除 UI 元素
+- 响应式设计调整
+- 动画效果
+
+纯逻辑修改（API 调用、状态管理、事件处理逻辑）可直接处理。
+
 ### 导入顺序
 
 ```typescript
@@ -172,7 +185,73 @@ type CalcState = {
 
 ---
 
+## 架构评审记录 (2025-12-26)
+
+### 总体评价
+
+**核心设计扎实**：`engine/` 纯函数 + 测试覆盖，UI 层薄（hooks/components）。适合扩展 undo/redo 和导出功能。
+
+### 优势
+
+| 方面 | 评价 |
+|------|------|
+| 关注点分离 | ✅ engine 纯逻辑，hooks 管理副作用，components 展示 |
+| 类型安全 | ✅ Actions 显式类型化，易于扩展 |
+| 错误处理 | ✅ 状态驱动 (`phase: 'error'`)，符合规范 |
+| 测试覆盖 | ✅ reducer.test.ts 和 reducer-scientific.test.ts |
+
+### 发现的问题
+
+1. **状态冗余**：`display`、`currentOperand`、`expression`、`tokens` 表示重叠信息，易产生不一致
+2. **遗留代码**：`src/components/Calculator.tsx` 和 `src/hooks/useCalculator.ts` 未使用，造成混淆
+3. **常量处理**：`Token` 类型支持 `constant`，但 reducer 中使用 `number` 类型
+
+### 架构决策
+
+#### Undo/Redo 实现方案
+
+采用 **Reducer 包装器模式**：
+
+```typescript
+type UndoableState = {
+  past: CalcState[];      // 历史状态栈
+  present: CalcState;     // 当前状态
+  future: CalcState[];    // 重做状态栈
+};
+
+type UndoAction = { type: 'undo' };
+type RedoAction = { type: 'redo' };
+```
+
+**关键决策**：
+- `history`（计算历史）**不纳入** undo 快照，仅回退计算状态
+- 每条历史记录保存独立的 undo 栈 (`HistoryItem.past`)，恢复时可继续撤销
+- `=` 后可立即撤销回到输入状态
+- Undo 深度限制：50 步
+- 仅对"用户意图明确"的 action 创建快照（digit/operator/equals 等）
+
+#### History Export 实现方案
+
+```
+engine/export.ts (纯函数)
+├── exportHistoryToCSV(history): string
+└── exportHistoryToJSON(history): string
+```
+
+导出内容：`expression`、`result`、`timestamp`、`id`（不导出 tokens）
+
+---
+
 ## 近期变更
+
+### 功能实现 (2025-12-26)
+- **Undo/Redo**: 实现 Reducer 包装器模式 (`engine/undoable.ts`)，支持 Ctrl+Z / Ctrl+Y 快捷键，UI 按钮已集成
+- **History Export**: 实现 `engine/export.ts` 纯函数，HistoryPanel 添加 CSV/JSON 导出按钮
+
+### 架构评审 (2025-12-26)
+- 完成 Oracle 架构评审，记录优势、问题和决策
+- 确定 Undo/Redo 采用 Reducer 包装器模式
+- 确定 History Export 采用纯函数 + UI 按钮模式
 
 ### 文档更新
 - **README**: 重写了项目的 `README.md`，增加了功能特性、技术栈、项目结构及键盘快捷键等详细内容。
@@ -185,5 +264,6 @@ type CalcState = {
 - **技术**: Tailwind CSS v4, `tailwindcss-animate`
 
 ### 待办功能
-- [ ] 撤销/重做
-- [ ] 导出历史 (CSV/JSON)
+- [x] 撤销/重做 (Undo/Redo)
+- [x] 导出历史 (CSV/JSON)
+- [x] 清理遗留代码 (`src/components/`, `src/hooks/`)

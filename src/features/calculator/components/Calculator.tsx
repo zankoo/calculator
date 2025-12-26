@@ -2,7 +2,7 @@ import React from 'react';
 import { HistoryPanel } from './HistoryPanel';
 import { useCalculator } from '../hooks/useCalculator';
 import { useCalculatorKeyboard } from '../hooks/useCalculatorKeyboard';
-import { Settings2 } from 'lucide-react';
+import { Settings2, Undo2, Redo2 } from 'lucide-react';
 
 type ButtonVariant = 'default' | 'destructive' | 'outline' | 'secondary';
 
@@ -41,9 +41,13 @@ export const Calculator: React.FC = () => {
     expression,
     history,
     mode,
+    canUndo,
+    canRedo,
     handleButtonClick,
     restoreFromHistory,
     clearHistory,
+    undo,
+    redo,
     dispatch,
   } = useCalculator();
 
@@ -78,13 +82,31 @@ export const Calculator: React.FC = () => {
               SYS_MODE: {isScientific ? 'SCIENTIFIC_EXT' : 'BASIC_STD'}
             </div>
           </div>
-          <button 
-            onClick={() => handleButtonClick('mode')}
-            className="p-2 border border-border hover:bg-foreground hover:text-background transition-colors group"
-            title="Toggle Mode"
-          >
-            <Settings2 className="w-4 h-4 transition-transform duration-500 group-hover:rotate-180" />
-          </button>
+          <div className="flex gap-1">
+            <button 
+              onClick={() => handleButtonClick('mode')}
+              className="p-2 border border-border hover:bg-foreground hover:text-background transition-colors group"
+              title="Toggle Mode"
+            >
+              <Settings2 className="w-4 h-4 transition-transform duration-500 group-hover:rotate-180" />
+            </button>
+            <button
+              onClick={undo}
+              disabled={!canUndo}
+              className="p-2 border border-border hover:bg-foreground hover:text-background transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-foreground"
+              title="Undo (Ctrl+Z)"
+            >
+              <Undo2 className="w-4 h-4" />
+            </button>
+            <button
+              onClick={redo}
+              disabled={!canRedo}
+              className="p-2 border border-border hover:bg-foreground hover:text-background transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-foreground"
+              title="Redo (Ctrl+Y)"
+            >
+              <Redo2 className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         <div className="border border-border bg-white p-4 mb-6 relative min-h-[140px] flex flex-col justify-end">
@@ -102,12 +124,12 @@ export const Calculator: React.FC = () => {
           </div>
         </div>
 
-        <div className="relative">
-          <div className="absolute -top-3 left-0 text-[10px] font-mono text-muted-foreground bg-white px-1 ml-2">
+        <div className="relative pt-4">
+          <div className="absolute top-0 left-0 text-[10px] font-mono text-muted-foreground bg-background px-1 ml-2 -translate-y-1/2">
             INPUT_GRID
           </div>
           
-          <div className="flex gap-2">
+          <div className="flex gap-2 border border-border p-2">
             <div 
               className="flex gap-2 overflow-hidden transition-all duration-500 ease-out"
               style={{ 

@@ -10,12 +10,23 @@ export type Digit = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9';
 
 export type Phase = 'entering' | 'evaluated' | 'error';
 
+export interface CalcSnapshot {
+  display: string;
+  expression: string;
+  tokens: Token[];
+  currentOperand: string;
+  isOperandEditable: boolean;
+  phase: Phase;
+  mode: 'basic' | 'scientific';
+}
+
 export interface HistoryItem {
   id: string;
   expression: string;
   result: string;
   tokens: Token[];
   timestamp: number;
+  past: CalcSnapshot[];
 }
 
 export interface CalcState {
