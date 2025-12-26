@@ -52,6 +52,15 @@ pnpm test --ui        # 带 UI 界面运行测试
 
 ## 代码规范
 
+### README 更新规则
+
+**README.md 的任何更新都必须交给 `document-writer` 处理。**
+
+**每次 commit 前必须检查并更新 README.md**，确保：
+- 新功能已记录在功能特性中
+- 项目结构反映当前文件
+- 键盘快捷键表保持最新
+
 ### 前端页面修改规则
 
 **任何更改页面元素的操作都必须交给 `frontend-ui-ux-engineer` 处理。**

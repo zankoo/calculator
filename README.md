@@ -2,7 +2,7 @@
 
 基于 **React 19** + **TypeScript** + **Vite 7** + **Tailwind CSS v4** 构建的现代化 Web 计算器应用。采用 **Flat Engineering Blueprint** 设计风格，结合极简扁平化界面，提供精确、客观的操作体验。
 
-![计算器预览](https://placehold.co/600x400?text=Web+Calculator+Preview)
+![计算器预览](./screenshot.png)
 
 ## ✨ 功能特性
 
@@ -10,7 +10,9 @@
 - ➕ **基础运算**：完整支持 `+`, `-`, `×`, `÷`, `%`, `±` 等日常计算需求。
 - 🧠 **智能表达式解析**：内置 **Shunting-yard 算法**，精准处理运算符优先级，支持嵌套括号与复杂逻辑。
 - 📜 **完整算式显示**：计算过程中实时显示完整表达式，结果一目了然。
+- ↩️ **撤销/重做 (Undo/Redo)**：支持多步撤销与重做 (Ctrl+Z / Ctrl+Y)，计算状态随心切换。
 - 🕒 **历史记录面板**：自动记录计算过程，点击记录可瞬间恢复完整的计算状态（包括 tokens 序列）。
+- 📤 **历史导出 (History Export)**：支持将计算历史导出为 CSV 或 JSON 格式，方便数据分析与存档。
 - ⌨️ **全键盘支持**：专为桌面端优化的键盘快捷键，输入效率倍增。
 - 📱 **响应式设计**：完美适配不同屏幕尺寸。桌面端采用侧边历史面板，移动端自动切换为底部抽屉式设计。
 - 💾 **数据持久化**：利用 `localStorage` 自动保存历史记录，即使刷新页面或重启浏览器，数据依然存在。
@@ -73,6 +75,8 @@ src/
 │   │   ├── evaluate.ts         # 双目运算处理
 │   │   ├── evaluateUnary.ts    # 单目运算处理
 │   │   ├── format.ts           # 显示数据格式化
+│   │   ├── undoable.ts         # 撤销/重做逻辑 (Reducer Wrapper)
+│   │   ├── export.ts           # 历史记录导出逻辑 (CSV/JSON)
 │   │   └── reducer.ts          # 状态管理核心 (State Machine)
 │   ├── hooks/                  # 自定义 Hooks
 │   │   ├── useCalculator.ts    # 计算器状态管理封装
@@ -98,6 +102,8 @@ src/
 | `(` / `)` | 括号 (科学模式) |
 | `s`, `c`, `t` | sin, cos, tan (科学模式) |
 | `l` | log (科学模式) |
+| `Ctrl + Z` | 撤销 (Undo) |
+| `Ctrl + Y` | 重做 (Redo) |
 
 ## 🎨 UI 设计
 项目采用了 **Flat Engineering Blueprint** 设计语言：
