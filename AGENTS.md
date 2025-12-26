@@ -74,6 +74,29 @@ pnpm test --ui        # 带 UI 界面运行测试
 
 纯逻辑修改（API 调用、状态管理、事件处理逻辑）可直接处理。
 
+### LSP 工具使用规则
+
+**在日常操作和编码中积极使用 LSP 工具**，提高代码质量和开发效率。
+
+| 场景 | 推荐工具 |
+|------|----------|
+| 查看类型/文档 | `lsp_hover` |
+| 跳转定义 | `lsp_goto_definition` |
+| 查找所有引用 | `lsp_find_references` |
+| 文件符号大纲 | `lsp_document_symbols` |
+| 全局搜索符号 | `lsp_workspace_symbols` |
+| 编辑后检查错误 | `lsp_diagnostics` |
+| 重命名符号 | `lsp_prepare_rename` + `lsp_rename` |
+| 快速修复/重构 | `lsp_code_actions` + `lsp_code_action_resolve` |
+| AST 模式搜索 | `ast_grep_search` |
+| AST 模式替换 | `ast_grep_replace` (先 dryRun=true) |
+
+**必须使用 LSP 的场景：**
+- 重命名变量/函数/类型时，使用 `lsp_rename` 而非手动查找替换
+- 修改代码后，使用 `lsp_diagnostics` 检查错误
+- 理解陌生代码时，使用 `lsp_hover` 和 `lsp_goto_definition`
+- 重构前，使用 `lsp_find_references` 评估影响范围
+
 ### 导入顺序
 
 ```typescript
