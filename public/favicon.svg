@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Background: White rounded square for contrast on all backgrounds -->
+  <rect width="32" height="32" rx="6" fill="#ffffff" />
+  
+  <!-- Calculator Body: Blueprint style outline -->
+  <rect x="6" y="4" width="20" height="24" rx="2" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+  
+  <!-- Display: Simple line representing the screen -->
+  <line x1="10" y1="10" x2="22" y2="10" stroke="#1a1a1a" stroke-width="2"/>
+  
+  <!-- Buttons: Grid of solid blocks -->
+  <rect x="9" y="15" width="5" height="4" rx="1" fill="#1a1a1a"/>
+  <rect x="18" y="15" width="5" height="4" rx="1" fill="#1a1a1a"/>
+  <rect x="9" y="21" width="5" height="4" rx="1" fill="#1a1a1a"/>
+  <rect x="18" y="21" width="5" height="4" rx="1" fill="#1a1a1a"/>
+</svg>
