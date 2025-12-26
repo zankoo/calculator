@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@theme {
+  --color-bg: var(--c-bg);
+  --color-canvas: var(--c-canvas);
+  --color-border: var(--c-border);
+  --color-text-main: var(--c-text-main);
+  --color-text-sub: var(--c-text-sub);
+  
+  --font-ui: var(--font-ui);
+  --font-mono: var(--font-mono);
+
+  --color-input: var(--c-border);
+  --color-ring: var(--c-text-main);
+  --color-background: var(--c-bg);
+  --color-foreground: var(--c-text-main);
+
+  --color-primary: var(--c-text-main);
+  --color-primary-foreground: var(--c-canvas);
+
+  --color-secondary: var(--c-bg);
+  --color-secondary-foreground: var(--c-text-main);
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+
+  --color-muted: var(--c-bg);
+  --color-muted-foreground: var(--c-text-sub);
+
+  --color-accent: var(--c-text-main);
+  --color-accent-foreground: var(--c-canvas);
+
+  --radius-lg: 0px;
+  --radius-md: 0px;
+  --radius-sm: 0px;
+  --radius: 0px;
+}
+
+:root {
+  --c-bg: #f8fafc;
+  --c-canvas: #ffffff;
+  --c-border: #cbd5e1;
+  --c-text-main: #0f172a;
+  --c-text-sub: #64748b;
+  
+  --font-ui: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --background: var(--c-bg);
+  --foreground: var(--c-text-main);
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text-main);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.diagram-canvas {
+  background-color: var(--c-canvas);
+  border: 1px solid var(--c-border);
+  padding: 2rem;
+  box-shadow: none;
+  position: relative;
+}
+
+.btn-blueprint {
+  background-color: var(--c-canvas);
+  border: 1px solid var(--c-border);
+  color: var(--c-text-main);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  transition: all 0.1s ease;
+  border-radius: 0;
+}
+
+.btn-blueprint:hover {
+  background-color: var(--c-text-main);
+  color: var(--c-canvas);
+  border-color: var(--c-text-main);
+}
+
+.btn-blueprint:active {
+  transform: translateY(1px);
+}
+
+.btn-blueprint-secondary {
+  background-color: var(--c-bg);
+  border: 1px solid var(--c-border);
+  color: var(--c-text-sub);
+}
+
+.btn-blueprint-secondary:hover {
+  background-color: var(--c-text-main);
+  color: var(--c-canvas);
+  border-color: var(--c-text-main);
+}
+
+.btn-blueprint-destructive {
+  border: 1px solid var(--c-border);
+  color: #ef4444;
+}
+
+.btn-blueprint-destructive:hover {
+  background-color: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
+
+.btn-blueprint-primary {
+  background-color: var(--c-text-main);
+  color: var(--c-canvas);
+  border: 1px solid var(--c-text-main);
+}
+
+.btn-blueprint-primary:hover {
+  background-color: transparent;
+  color: var(--c-text-main);
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-border);
+  border: 2px solid var(--c-canvas);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-text-sub);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
